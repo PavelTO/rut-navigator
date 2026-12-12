@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как пройти? — Единый навигатор и система адаптации РУТ (МИИТ)</title>
+  <style>
+    :root {
+      --rut-navy: #003366;
+      --rut-dark: #002147;
+      --rut-blue: #0055a5;
+      --rut-light: #eef4fa;
+      --rut-red: #c8102e;
+      --rut-red-bg: #fdf2f4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1a202c;
+      --muted: #5a6778;
+      --border: #dce3ec;
+      --success: #156f36;
+      --success-bg: #eef9f2;
+      --warn: #9a5b00;
+      --warn-bg: #fff8eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.55;
+    }
+
+    header {
+      background:
+        linear-gradient(135deg, rgba(0, 33, 71, 0.94) 0%, rgba(0, 51, 102, 0.90) 60%, rgba(0, 85, 165, 0.88) 100%),
+        url('guk1.jpeg') center/cover no-repeat;
+      color: #fff;
+      padding: 24px 20px 0 20px;
+      border-bottom: 4px solid var(--rut-red);
+      box-shadow: 0 4px 20px rgba(0, 33, 71, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: var(--rut-red);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .sub-tag {
+      font-size: 13px;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-bell-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      flex-shrink: 0;
+      animation: statusPulse 2.2s infinite ease-in-out;
+    }
+
+    .live-dot.warn {
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+      animation: statusPulse 1.2s infinite ease-in-out;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .share-link-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .share-link-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .share-link-btn:active {
+      transform: scale(0.97);
+    }
+
+    header h1 {
+      margin: 0 0 6px 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    header p {
+      margin: 0 0 20px 0;
+      color: #e2e8f0;
+      font-size: 14.5px;
+      max-width: 860px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      border: none;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--rut-navy);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 26px auto;
+      padding: 0 20px 52px 20px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: tabFadeSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes tabFadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0, 33, 71, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px 0;
+      font-size: 21px;
+      color: var(--rut-dark);
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 17px;
+      color: var(--rut-navy);
+    }
+
+    .card p.desc {
+      margin: 0 0 18px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .search-row, .calc-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .main-search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select {
+      flex: 1;
+      min-width: 210px;
+      padding: 13px 16px;
+      font-size: 15px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .main-search-input:focus, select:focus {
+      border-color: var(--rut-navy);
+      box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.12);
+    }
+
+    .btn-main {
+      background: var(--rut-navy);
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: var(--rut-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 33, 71, 0.18);
+    }
+
+    .btn-main:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--rut-light);
+      color: var(--rut-navy);
+      border: 1px solid #bfd3ea;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #dce8f5;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: var(--rut-light);
+      color: var(--rut-navy);
+      border: 1px solid #c5d7eb;
+      padding: 5px 13px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      background: #dce8f5;
+      transform: translateY(-1px);
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .chip.active-filter {
+      background: var(--rut-navy);
+      color: #fff;
+      border-color: var(--rut-navy);
+    }
+
+    .chip.history-chip {
+      background: #fff;
+      border-style: dashed;
+    }
+
+    /* КАРТОЧКА РЕЗУЛЬТАТА ПОИСКА */
+    .result-box {
+      display: none;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      animation: cardPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .result-top h3 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--rut-dark);
+    }
+
+    .badge-verified {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #b7e4c7;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .result-actions-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .mini-slot-select {
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #bfd3ea;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--rut-navy);
+      min-width: 0;
+      flex: 0 0 auto;
+    }
+
+    .result-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .result-layout { grid-template-columns: 1fr; }
+    }
+
+    .result-photo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      box-shadow: 0 2px 8px rgba(0, 33, 71, 0.05);
+    }
+
+    .photo-stage {
+      position: relative;
+      height: 195px;
+      background: linear-gradient(135deg, var(--rut-dark) 0%, var(--rut-navy) 55%, var(--rut-blue) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .photo-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      transition: transform 0.35s ease;
+    }
+
+    .result-photo-card:hover .photo-stage img {
+      transform: scale(1.03);
+    }
+
+    .photo-fallback-icon {
+      font-size: 36px;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+
+    .photo-fallback-label {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .photo-fallback-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .result-photo-caption {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .result-photo-caption strong {
+      display: block;
+      color: var(--rut-dark);
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+
+    .route-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-pill {
+      background: var(--rut-light);
+      border: 1px solid #c5d7eb;
+      border-radius: 8px;
+      padding: 11px 13px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .step-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 51, 102, 0.08);
+    }
+
+    .step-pill span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--rut-blue);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .step-pill strong {
+      font-size: 14.5px;
+      color: var(--rut-dark);
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .detail-item {
+      background: #f8fafc;
+      padding: 15px 17px;
+      border-radius: 8px;
+      border-left: 4px solid var(--rut-navy);
+      font-size: 14.5px;
+      animation: tabFadeSlide 0.2s ease;
+    }
+
+    .detail-item.accent-red {
+      background: var(--rut-red-bg);
+      border-left-color: var(--rut-red);
+    }
+
+    .detail-item b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--rut-dark);
+    }
+
+    /* КОНСТРУКТОР МАРШРУТА ДНЯ */
+    .day-builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .day-slot {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-width: 0;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .day-slot:focus-within {
+      border-color: var(--rut-navy);
+      transform: translateY(-2px);
+    }
+
+    .day-slot label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--rut-navy);
+      margin-bottom: 2px;
+    }
+
+    .day-slot span.slot-time {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .day-slot input.slot-input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      text-transform: uppercase;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .day-slot input.slot-input::placeholder {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .day-slot input.slot-input:focus {
+      border-color: var(--rut-navy);
+      outline: none;
+    }
+
+    .day-timeline {
+      display: none;
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      animation: cardPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .day-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--rut-light);
+      border: 1px solid #c5d7eb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+
+    .timeline-node {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--rut-navy);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .timeline-node:hover {
+      transform: translateX(3px);
+      box-shadow: 0 3px 10px rgba(0, 33, 71, 0.06);
+    }
+
+    .timeline-time {
+      min-width: 105px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--rut-dark);
+    }
+
+    .timeline-time span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--rut-blue);
+    }
+
+    .timeline-transfer {
+      margin: 0 0 8px 20px;
+      padding: 8px 14px;
+      border-left: 2px dashed #94a3b8;
+      font-size: 13px;
+      color: #334155;
+      background: #f8fafc;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .timeline-transfer.tight {
+      border-left: 3px solid var(--rut-red);
+      background: var(--rut-red-bg);
+      color: var(--rut-red);
+      font-weight: 600;
+    }
+
+    .rule-box {
+      background: #f8fafc;
+      border: 1px dashed #b8c7da;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .rule-box strong {
+      color: var(--rut-dark);
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .rule-mini {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+    }
+
+    /* КАРТОЧКИ КОРПУСОВ */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .corp-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 33, 71, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .corp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(0, 33, 71, 0.10);
+    }
+
+    .corp-photo-wrap {
+      position: relative;
+      height: 205px;
+      background: linear-gradient(135deg, var(--rut-dark) 0%, var(--rut-navy) 55%, var(--rut-blue) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .corp-photo-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      transition: transform 0.35s ease;
+    }
+
+    .corp-card:hover .corp-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    .corp-photo-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      z-index: 3;
+      background: rgba(0, 33, 71, 0.92);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border-left: 3px solid var(--rut-red);
+    }
+
+    .corp-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .corp-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .corp-banner .num {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--rut-dark);
+    }
+
+    .corp-banner .meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .corp-addr {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rut-blue);
+      margin-bottom: 10px;
+    }
+
+    .corp-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .corp-card li {
+      margin-bottom: 5px;
+    }
+
+    .corp-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag-ok {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .tag-warn {
+      display: inline-block;
+      background: var(--rut-red-bg);
+      color: var(--rut-red);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* СХЕМА КАМПУСА, ПОЭТАЖНЫЙ ГИД И МЕТРО */
+    .scheme-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .scheme-layout { grid-template-columns: 1fr; }
+    }
+
+    .scheme-img-box {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .scheme-img-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .scheme-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .map-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .map-select-btn {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      color: var(--rut-dark);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .map-select-btn:hover {
+      border-color: var(--rut-navy);
+      background: var(--rut-light);
+      transform: translateY(-1px);
+    }
+
+    .map-select-btn:active {
+      transform: scale(0.97);
+    }
+
+    .map-select-btn.active {
+      background: var(--rut-navy);
+      color: #fff;
+      border-color: var(--rut-navy);
+    }
+
+    .map-info-panel {
+      background: var(--rut-light);
+      border: 1px solid #c5d7eb;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 14px;
+      animation: tabFadeSlide 0.2s ease;
+    }
+
+    .map-info-panel img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .floor-guide-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .floor-detail-card {
+      background: var(--rut-light);
+      border: 1px solid #c5d7eb;
+      border-left: 4px solid var(--rut-navy);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 14px;
+      margin-top: 8px;
+      animation: tabFadeSlide 0.2s ease;
+    }
+
+    .metro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .metro-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--rut-blue);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      transition: transform 0.16s ease;
+    }
+
+    .metro-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .metro-card b {
+      display: block;
+      color: var(--rut-dark);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .metro-time {
+      display: inline-block;
+      background: var(--rut-light);
+      color: var(--rut-navy);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .calc-output {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--rut-navy);
+      border-radius: 8px;
+      padding: 15px 16px;
+      font-size: 14px;
+      margin-top: 10px;
+      animation: tabFadeSlide 0.2s ease;
+    }
+
+    .calc-output.warn-box {
+      background: var(--warn-bg);
+      border-left-color: #d97706;
+    }
+
+    /* АДАПТАЦИЯ И ЧЕК-ЛИСТ */
+    .checklist-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .checklist-item:hover {
+      border-color: #b4c6dc;
+      background: #fafbfd;
+      transform: translateX(2px);
+    }
+
+    .checklist-item.done {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .checklist-item.done b {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .checklist-item input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--rut-navy);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .checklist-item input:checked {
+      transform: scale(1.1);
+    }
+
+    .progress-bar {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 12px 0 18px 0;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--rut-navy), var(--rut-red));
+      height: 100%;
+      width: 0%;
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .situations {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sit-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      transition: border-color 0.15s ease;
+    }
+
+    .sit-box:hover {
+      border-color: #b8c7da;
+    }
+
+    .sit-box strong {
+      display: block;
+      color: var(--rut-dark);
+      margin-bottom: 3px;
+    }
+
+    .bells-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .bells-table th, .bells-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .bells-table th {
+      background: var(--rut-light);
+      color: var(--rut-dark);
+      font-weight: 600;
+    }
+
+    .bells-table tr.long-break td {
+      background: var(--rut-red-bg);
+      color: var(--rut-red);
+      font-weight: 600;
+    }
+
+    .bells-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .step-guide {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 8px;
+      transition: transform 0.16s ease;
+    }
+
+    .step-row:hover {
+      transform: translateX(3px);
+    }
+
+    .step-num {
+      background: var(--rut-navy);
+      color: #fff;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .contact-card {
+      background: var(--rut-light);
+      border: 1px solid #c5d7eb;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+
+    .contact-card b {
+      display: block;
+      color: var(--rut-dark);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .ext-link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ext-link-card:hover {
+      border-color: var(--rut-navy);
+      background: var(--rut-light);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 51, 102, 0.08);
+    }
+
+    .ext-link-card b {
+      color: var(--rut-navy);
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .ext-link-card span {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .ext-url {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rut-blue);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 32px;
+      padding: 20px 16px 32px 16px;
+      border-top: 1px solid var(--border);
+      line-height: 1.75;
+    }
+
+    footer strong {
+      color: var(--rut-navy);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 22px; }
+      .card { padding: 18px; }
+      .btn-main { width: 100%; }
+    }
+
+    /* РЕЖИМ ПЕЧАТИ (ПАМЯТКА А4) */
+    @media print {
+      header .tabs, .share-link-btn, .chips, .btn-main, .btn-secondary { display: none !important; }
+      body { background: #fff; }
+      header { background: #002147 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 16px; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-bar">
+      <div class="brand-left">
+        <span class="brand-tag">РУТ (МИИТ)</span>
+        <span class="sub-tag">Институт экономики и финансов (ИЭФ) • Кафедра «Экономика и управление на транспорте» (ЭУТ)</span>
+      </div>
+      <div class="header-actions">
+        <div class="live-bell-pill" id="liveBellStatus">
+          <span class="live-dot" id="liveBellDot"></span>
+          <span id="liveBellText">График пар РУТ (МИИТ)</span>
+        </div>
+        <button class="share-link-btn" id="shareTabBtn" onclick="copySectionLink()">🔗 Ссылка на раздел</button>
+      </div>
+    </div>
+    <h1>Как пройти? — Навигатор и адаптация преподавателя</h1>
+    <p>Мгновенная расшифровка аудитории, конструктор маршрута на весь учебный день, схема кампуса, путеводитель по корпусу ИЭФ и регламент первого дня</p>
+
+    <div class="tabs" role="tablist">
+      <a href="#search" class="tab-btn active" id="tab-btn-search" onclick="openTab('search', this); return false;">1. Поиск и маршрут дня</a>
+      <a href="#map" class="tab-btn" id="tab-btn-map" onclick="openTab('map', this); return false;">2. Схема кампуса и ИЭФ</a>
+      <a href="#buildings" class="tab-btn" id="tab-btn-buildings" onclick="openTab('buildings', this); return false;">3. Корпуса и фотообзор</a>
+      <a href="#onboarding" class="tab-btn" id="tab-btn-onboarding" onclick="openTab('onboarding', this); return false;">4. Адаптация преподавателя</a>
+      <a href="#directory" class="tab-btn" id="tab-btn-directory" onclick="openTab('directory', this); return false;">5. Службы ИЭФ и ссылки</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ========================================================= -->
+  <!-- ВКЛАДКА 1: ПОИСК АУДИТОРИИ + МАРШРУТ ДНЯ -->
+  <!-- ========================================================= -->
+  <section id="search" class="tab-content active">
+    <div class="card">
+      <h2>Мгновенная расшифровка номера аудитории</h2>
+      <p class="desc">Введите номер из расписания (например, <b>3406</b>, <b>1226</b>, <b>2308</b>, <b>4335</b>, <b>6404</b> или <b>3602-3</b>). Выберите ниже, что именно показать: маршрут от КПП, правила получения ключа, статус переходов или всё сразу.</p>
+
+      <div class="search-row">
+        <input type="text" class="main-search-input" id="roomInput" placeholder="Введите номер аудитории, например 3406" maxlength="10" onkeydown="if(event.key==='Enter') findRoom()">
+        <button class="btn-main" onclick="findRoom()">Найти аудиторию</button>
+      </div>
+
+      <div class="chips">
+        <span>Популярные аудитории:</span>
+        <span class="chip" onclick="quickRoom('3406')">3406 (ИЭФ)</span>
+        <span class="chip" onclick="quickRoom('1226')">1226 (МФЦ)</span>
+        <span class="chip" onclick="quickRoom('1301')">1301 (Учеб. отдел)</span>
+        <span class="chip" onclick="quickRoom('1230')">1230 (Библиотека)</span>
+        <span class="chip" onclick="quickRoom('2308')">2308</span>
+        <span class="chip" onclick="quickRoom('4335')">4335</span>
+        <span class="chip" onclick="quickRoom('6404')">6404</span>
+        <span class="chip" onclick="quickRoom('3602-3')">3602-3</span>
+      </div>
+
+      <div class="chips" id="recentRoomsRow" style="display:none;">
+        <span>Недавние поиски:</span>
+        <span id="recentRoomsList" style="display:contents;"></span>
+      </div>
+
+      <div class="chips">
+        <span>Показать в карточке:</span>
+        <span class="chip active-filter" id="flt-route" onclick="setFocus('route', this)">Маршрут от КПП</span>
+        <span class="chip" id="flt-key" onclick="setFocus('key', this)">Ключи и вахта</span>
+        <span class="chip" id="flt-trans" onclick="setFocus('trans', this)">Статус переходов</span>
+        <span class="chip" id="flt-all" onclick="setFocus('all', this)">Всё сразу</span>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-top">
+          <div>
+            <h3 style="display:inline-block;" id="resTitle">Маршрут к аудитории</h3>
+            <span class="badge-verified" id="resBadge">Проверено по базе кампуса</span>
+          </div>
+          <div class="result-actions-bar">
+            <select id="addPairSelect" class="mini-slot-select" title="Выберите номер пары">
+              <option value="1">1 пара</option>
+              <option value="2">2 пара</option>
+              <option value="3">3 пара</option>
+              <option value="4">4 пара</option>
+              <option value="5">5 пара</option>
+              <option value="6">6 пара</option>
+              <option value="7">7 пара</option>
+            </select>
+            <button class="btn-secondary" id="addToDayBtn" onclick="addCurrentRoomToDay()">+ В маршрут дня</button>
+            <button class="btn-secondary" onclick="goToBuildingCalc()">⏱ Переход сюда</button>
+            <button class="btn-secondary" id="copyBtn" onclick="copyRoute()">📋 Скопировать</button>
+          </div>
+        </div>
+
+        <div class="route-steps">
+          <div class="step-pill"><span>Шаг 1 • Корпус и адрес</span><strong id="stCorp">—</strong></div>
+          <div class="step-pill"><span>Шаг 2 • Ориентир от КПП</span><strong id="stGate">—</strong></div>
+          <div class="step-pill"><span>Шаг 3 • Этаж</span><strong id="stFloor">—</strong></div>
+          <div class="step-pill"><span>Шаг 4 • Дверь / крыло</span><strong id="stRoom">—</strong></div>
+        </div>
+
+        <div class="result-layout">
+          <div class="detail-list">
+            <div class="detail-item accent-red" id="boxRoute">
+              <b>Пошаговый ориентир от входа и лестницы:</b>
+              <span id="detRoute"></span>
+            </div>
+            <div class="detail-item" id="boxTrans" style="display:none;">
+              <b>Статус переходов между корпусами и тайминг:</b>
+              <span id="detTrans"></span>
+            </div>
+            <div class="detail-item" id="boxKey" style="display:none;">
+              <b>Правила получения ключа и доступ:</b>
+              <span id="detKey"></span>
+            </div>
+          </div>
+
+          <div class="result-photo-card">
+            <div class="photo-stage">
+              <div class="photo-fallback-icon">🏛</div>
+              <div class="photo-fallback-label" id="resFallbackTitle">ГУК-3 (ИЭФ)</div>
+              <div class="photo-fallback-sub" id="resFallbackSub">ул. Новосущёвская, 22, стр. 2</div>
+              <img id="resPhoto" src="guk3.jpeg" alt="Фото корпуса РУТ (МИИТ)" onerror="this.style.display='none'">
+            </div>
+            <div class="result-photo-caption">
+              <strong id="resPhotoTitle">3-й корпус (ГУК-3, ИЭФ)</strong>
+              <span id="resPhotoDesc">ул. Новосущёвская, 22, стр. 2 • Вход через КПП-2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- КОНСТРУКТОР МАРШРУТА ПРЕПОДАВАТЕЛЯ НА ВЕСЬ ДЕНЬ -->
+    <div class="card" id="dayBuilderCard">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <div>
+          <h2 style="margin-bottom:4px;">Конструктор маршрута преподавателя на учебный день</h2>
+          <p class="desc" style="margin-bottom:0;">Впишите номера аудиторий на ваши пары (1–7) — система автоматически построит таймлайн дня по звонкам РУТ (МИИТ), посчитает переходы между корпусами и сохранит план в браузере.</p>
+        </div>
+        <button class="btn-secondary" onclick="fillDemoDay()">Заполнить пример дня</button>
+      </div>
+
+      <div class="day-builder-grid" style="margin-top:14px;">
+        <div class="day-slot">
+          <label for="slot1">1 пара</label>
+          <span class="slot-time">08:30 – 09:50</span>
+          <input type="text" class="slot-input" id="slot1" placeholder="напр. 3406" maxlength="10">
+        </div>
+        <div class="day-slot">
+          <label for="slot2">2 пара</label>
+          <span class="slot-time">10:05 – 11:25</span>
+          <input type="text" class="slot-input" id="slot2" placeholder="напр. 2308" maxlength="10">
+        </div>
+        <div class="day-slot">
+          <label for="slot3">3 пара</label>
+          <span class="slot-time">11:40 – 13:00</span>
+          <input type="text" class="slot-input" id="slot3" placeholder="пусто = окно" maxlength="10">
+        </div>
+        <div class="day-slot">
+          <label for="slot4">4 пара</label>
+          <span class="slot-time">13:45 – 15:05</span>
+          <input type="text" class="slot-input" id="slot4" placeholder="напр. 6404" maxlength="10">
+        </div>
+        <div class="day-slot">
+          <label for="slot5">5 пара</label>
+          <span class="slot-time">15:20 – 16:40</span>
+          <input type="text" class="slot-input" id="slot5" placeholder="опционально" maxlength="10">
+        </div>
+        <div class="day-slot">
+          <label for="slot6">6 пара</label>
+          <span class="slot-time">16:55 – 18:15</span>
+          <input type="text" class="slot-input" id="slot6" placeholder="опционально" maxlength="10">
+        </div>
+        <div class="day-slot">
+          <label for="slot7">7 пара</label>
+          <span class="slot-time">18:30 – 19:50</span>
+          <input type="text" class="slot-input" id="slot7" placeholder="опционально" maxlength="10">
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-main" onclick="buildDayPlan()">Построить маршрут дня</button>
+        <button class="btn-secondary" id="copyDayBtn" onclick="copyDayPlanText()">📋 Скопировать маршрут дня</button>
+        <button class="btn-secondary" onclick="clearDayPlan()">Очистить поля</button>
+      </div>
+
+      <div class="day-timeline" id="dayTimeline"></div>
+    </div>
+
+    <div class="rule-box">
+      <strong>Алгоритм чтения любого номера аудитории в РУТ (МИИТ) справа налево</strong>
+      <div class="rule-grid">
+        <div class="rule-mini"><b>Стандарт (4 цифры):</b> <code>3406</code> → <b>3</b>-й корпус, <b>4</b>-й этаж, помещение <b>№ 06</b>.</div>
+        <div class="rule-mini"><b>Суффикс через дефис:</b> <code>3602-3</code> → корпус <b>3</b>, этаж <b>6</b>, помещение <b>№ 02</b> (секция / блок <b>-3</b>).</div>
+        <div class="rule-mini"><b>Трёхзначный номер:</b> <code>312</code> → корпуса Российской открытой академии транспорта (РОАТ).</div>
+        <div class="rule-mini"><b>Корпуса с индексом:</b> <code>1414-2</code> → <b>1</b>-й корпус, <b>4</b>-й этаж, помещение <b>№ 14</b> (блок <b>-2</b>).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ВКЛАДКА 2: СХЕМА КАМПУСА, ПУТЕВОДИТЕЛЬ ИЭФ И ПЕРЕХОДЫ -->
+  <!-- ========================================================= -->
+  <section id="map" class="tab-content">
+    <div class="card">
+      <h2>Схема расположения корпусов РУТ (МИИТ) и переходы</h2>
+      <p class="desc">Нажимайте на корпуса на схеме или кнопки справа, чтобы посмотреть адрес, фото здания и доступность внутренних переходов.</p>
+
+      <div class="scheme-layout">
+        <div class="scheme-img-box">
+          <img id="campusSchemeImg" src="scheme.gif" alt="Структура корпусов РУТ (МИИТ)" onerror="this.style.display='none'; document.getElementById('builtInSchemeSvg').style.display='block';">
+
+          <svg id="builtInSchemeSvg" style="display:none; width:100%; height:auto; border-radius:8px;" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="520" fill="#fcfaf2" rx="8"/>
+            <circle cx="52" cy="42" r="18" fill="#fff" stroke="#c8102e" stroke-width="3"/>
+            <text x="52" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#c8102e">М</text>
+            <text x="80" y="38" font-size="11" font-weight="700" fill="#1a202c">к м. Менделеевская,</text>
+            <text x="80" y="52" font-size="11" font-weight="700" fill="#1a202c">м. Новослободская</text>
+
+            <circle cx="585" cy="42" r="18" fill="#fff" stroke="#c8102e" stroke-width="3"/>
+            <text x="585" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#c8102e">М</text>
+            <text x="558" y="46" text-anchor="end" font-size="11" font-weight="700" fill="#1a202c">к м. Савёловская</text>
+
+            <rect x="40" y="95" width="560" height="22" fill="#e2e8f0"/>
+            <text x="320" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">ул. Новосущёвская</text>
+
+            <path d="M 35 120 L 35 320 L 180 440 L 600 440" stroke="#e2e8f0" stroke-width="22" fill="none"/>
+            <text x="105" y="365" font-size="11" font-weight="700" fill="#475569" transform="rotate(38 105 365)">ул. Образцова</text>
+            <text x="360" y="444" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">ул. Образцова</text>
+
+            <rect x="52" y="125" width="380" height="295" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+
+            <rect x="275" y="15" width="75" height="65" rx="6" fill="#cbd5e1" stroke="#64748b"/>
+            <text x="312" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Кор. 7</text>
+
+            <polygon points="210,122 234,122 222,140" fill="#c8102e"/>
+            <text x="222" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#c8102e">КПП-2</text>
+
+            <g style="cursor:pointer" onclick="selectMapBuilding('2')">
+              <rect x="130" y="148" width="135" height="44" rx="6" fill="#0055a5"/>
+              <text x="197" y="175" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Корпус 2</text>
+            </g>
+
+            <g style="cursor:pointer" onclick="selectMapBuilding('3')">
+              <rect x="105" y="202" width="110" height="44" rx="6" fill="#002147" stroke="#c8102e" stroke-width="2.5"/>
+              <text x="160" y="223" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Корпус 3</text>
+              <text x="160" y="238" text-anchor="middle" font-size="10" font-weight="700" fill="#fca5a5">(ИЭФ • ЭУТ)</text>
+            </g>
+
+            <g style="cursor:pointer" onclick="selectMapBuilding('4')">
+              <rect x="280" y="148" width="135" height="44" rx="6" fill="#0055a5"/>
+              <text x="347" y="175" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Корпус 4</text>
+            </g>
+
+            <g style="cursor:pointer" onclick="selectMapBuilding('6')">
+              <rect x="115" y="258" width="105" height="42" rx="6" fill="#991b1b"/>
+              <text x="167" y="283" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Корпус 6</text>
+            </g>
+
+            <rect x="120" y="312" width="75" height="45" rx="6" fill="#64748b"/>
+            <text x="157" y="339" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Кор. 5</text>
+
+            <g style="cursor:pointer" onclick="selectMapBuilding('1')">
+              <rect x="235" y="215" width="62" height="175" rx="6" fill="#003366"/>
+              <text x="266" y="305" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" transform="rotate(-90 266 305)">Корпус 1 (ГУК-1)</text>
+            </g>
+
+            <ellipse cx="185" cy="390" rx="28" ry="18" fill="#003366" stroke="#fff" stroke-width="2"/>
+            <text x="185" y="396" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">9</text>
+
+            <circle cx="52" cy="485" r="18" fill="#fff" stroke="#156f36" stroke-width="3"/>
+            <text x="52" y="491" text-anchor="middle" font-size="18" font-weight="900" fill="#156f36">М</text>
+            <text x="80" y="490" font-size="11" font-weight="700" fill="#1a202c">к м. Достоевская</text>
+
+            <circle cx="585" cy="485" r="18" fill="#fff" stroke="#156f36" stroke-width="3"/>
+            <text x="585" y="491" text-anchor="middle" font-size="18" font-weight="900" fill="#156f36">М</text>
+            <text x="558" y="490" text-anchor="end" font-size="11" font-weight="700" fill="#1a202c">к м. Марьина роща</text>
+          </svg>
+
+          <div class="scheme-caption">План территории кампуса: ул. Образцова, 9 и ул. Новосущёвская, 22 (красными треугольниками отмечены КПП)</div>
+        </div>
+
+        <div>
+          <div class="map-btn-grid">
+            <button class="map-select-btn active" id="mbtn-3" onclick="selectMapBuilding('3')">ГУК-3 (ИЭФ)</button>
+            <button class="map-select-btn" id="mbtn-kpp2" onclick="selectMapBuilding('kpp2')">КПП-2</button>
+            <button class="map-select-btn" id="mbtn-1" onclick="selectMapBuilding('1')">ГУК-1 (Главный)</button>
+            <button class="map-select-btn" id="mbtn-2" onclick="selectMapBuilding('2')">ГУК-2</button>
+            <button class="map-select-btn" id="mbtn-4" onclick="selectMapBuilding('4')">ГУК-4</button>
+            <button class="map-select-btn" id="mbtn-6" onclick="selectMapBuilding('6')">ГУК-6</button>
+          </div>
+
+          <div class="map-info-panel" id="mapInfoPanel">
+            <img src="guk3.jpeg" alt="ГУК-3" onerror="this.style.display='none'">
+            <b>Выбран корпус: ГУК-3 (Институт экономики и финансов, кафедра ЭУТ)</b><br>
+            Адрес: <b>ул. Новосущёвская, 22, стр. 2</b> (после прохода через КПП-2 — корпус слева). Соединён внутренними переходами с ГУК-2 и ГУК-4. В дни крупных мероприятий межкорпусные двери на верхних этажах могут закрываться — используйте переход через 2-й этаж.
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <a class="btn-secondary" href="https://yandex.ru/maps/?text=Москва,%20Новосущёвская%20улица,%2022" target="_blank" rel="noopener noreferrer">📍 Маршрут до КПП-2 (Яндекс.Карты) ↗</a>
+            <a class="btn-secondary" href="https://yandex.ru/maps/?text=Москва,%20улица%20Образцова,%209с9" target="_blank" rel="noopener noreferrer">📍 Маршрут до ГУК-1 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ВНУТРЕННИЙ ПУТЕВОДИТЕЛЬ ПО КОРПУСУ ИЭФ (ГУК-3) -->
+    <div class="card">
+      <h2>Внутренний путеводитель по корпусу ИЭФ (ГУК-3)</h2>
+      <p class="desc">Ключевые точки базового корпуса Института экономики и финансов на ул. Новосущёвской, 22, стр. 2 и поэтажная навигация.</p>
+
+      <div class="contacts-grid">
+        <div class="sit-box">
+          <strong>Вахта, гардероб и выдача ключей</strong>
+          1-й этаж, холл сразу после входа со стороны КПП-2. Подходите за 10–15 минут до звонка с пропуском.
+        </div>
+        <div class="sit-box">
+          <strong>Филиал библиотеки и читальный зал ИЭФ</strong>
+          1-й этаж, <b>ауд. 3117</b> — учебная литература по экономике, финансам и управлению на транспорте.
+        </div>
+        <div class="sit-box">
+          <strong>Переходы в смежные корпуса (ГУК-2 и ГУК-4)</strong>
+          Основной тёплый переход расположен на 2-м этаже. В дни крупных мероприятий переходы на верхних этажах могут закрываться.
+        </div>
+        <div class="sit-box">
+          <strong>Приёмная комиссия и Студсовет ИЭФ</strong>
+          Приёмная комиссия ИЭФ — <b>ауд. 3316</b> (3-й этаж), Студенческий совет ИЭФ — <b>ауд. 3602-3</b> (6-й этаж).
+        </div>
+      </div>
+
+      <div class="floor-guide-box">
+        <div class="chips" style="margin-bottom:6px;">
+          <span>Поэтажный гид ГУК-3:</span>
+          <span class="chip active-filter" id="flr-1" onclick="selectIefFloor('1', this)">1 этаж</span>
+          <span class="chip" id="flr-2" onclick="selectIefFloor('2', this)">2 этаж</span>
+          <span class="chip" id="flr-3" onclick="selectIefFloor('3', this)">3 этаж</span>
+          <span class="chip" id="flr-4" onclick="selectIefFloor('4', this)">4 этаж</span>
+          <span class="chip" id="flr-5" onclick="selectIefFloor('5', this)">5 этаж</span>
+          <span class="chip" id="flr-6" onclick="selectIefFloor('6', this)">6 этаж</span>
+        </div>
+        <div class="floor-detail-card" id="iefFloorDetail">
+          <b>1-й этаж ГУК-3 (Входная группа со стороны КПП-2):</b> пост охраны и вахта (выдача ключей от всех аудиторий корпуса под запись в журнале), гардероб, филиал Научно-технической библиотеки ИЭФ (<b>ауд. 3117</b>) и выход на главную лестницу.
+        </div>
+      </div>
+    </div>
+
+    <!-- КАК ДОБРАТЬСЯ ОТ МЕТРО -->
+    <div class="card">
+      <h2>Подходы к кампусу от станций метро и выбор КПП</h2>
+      <p class="desc">Оптимальный выбор станции метро экономит до 10 минут пути по территории: для пар в ИЭФ (ГУК-3) удобнее заходить через КПП-2 со стороны Новосущёвской.</p>
+
+      <div class="metro-grid">
+        <div class="metro-card">
+          <span class="metro-time">~12 мин пешком • КПП-2</span>
+          <b>м. Менделеевская / м. Новослободская</b>
+          Оптимальный маршрут в <b>ГУК-3 (ИЭФ)</b>, ГУК-2 и ГУК-4: по ул. Новосущёвской до КПП-2, сразу за турникетом слева вход в ИЭФ.
+        </div>
+        <div class="metro-card">
+          <span class="metro-time">~10 мин пешком • Главный вход</span>
+          <b>м. Достоевская (Люблинско-Дмитровская)</b>
+          Удобный выход к <b>ГУК-1 (ул. Образцова, 9)</b>, МФЦ (ауд. 1226) и ГУК-6 через Селезнёвскую улицу и переулки.
+        </div>
+        <div class="metro-card">
+          <span class="metro-time">~11 мин пешком • ул. Образцова</span>
+          <b>м. Марьина роща (БКЛ / ЛДЛ)</b>
+          Прямой подход вдоль ул. Образцова к <b>ГУК-1</b> и <b>ГУК-6</b> (обратите внимание: со стороны БКЛ переход на поверхность занимает +3 мин).
+        </div>
+        <div class="metro-card">
+          <span class="metro-time">~15 мин пешком • КПП-2</span>
+          <b>м. Савёловская (МЦД / БКЛ / СТЛ)</b>
+          Подход с северной стороны по ул. Новосущёвской мимо 7-го корпуса к КПП-2 (удобно для ГУК-4, ГУК-2 и ГУК-3).
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Калькулятор времени перехода между корпусами</h2>
+      <p class="desc">Оцените время перемещения между парами с учётом маршрута, очереди на вахте за ключом и актуальной длительности перемены (15 мин).</p>
+
+      <div class="calc-row">
+        <select id="fromCorp">
+          <option value="3">Откуда: ГУК-3 (ИЭФ, кафедра ЭУТ)</option>
+          <option value="1">Откуда: ГУК-1 (Главный корпус)</option>
+          <option value="2">Откуда: ГУК-2 (ул. Новосущёвская, 22, стр. 1)</option>
+          <option value="4">Откуда: ГУК-4 (ул. Новосущёвская, 22, стр. 3)</option>
+          <option value="6">Откуда: ГУК-6 (ул. Образцова, 9, стр. 4)</option>
+        </select>
+
+        <select id="toCorp">
+          <option value="1">Куда: ГУК-1 (Главный корпус)</option>
+          <option value="3">Куда: ГУК-3 (ИЭФ, кафедра ЭУТ)</option>
+          <option value="2">Куда: ГУК-2 (ул. Новосущёвская, 22, стр. 1)</option>
+          <option value="4">Куда: ГУК-4 (ул. Новосущёвская, 22, стр. 3)</option>
+          <option value="6">Куда: ГУК-6 (ул. Образцова, 9, стр. 4)</option>
+        </select>
+
+        <button class="btn-main" onclick="calcMove()">Рассчитать переход</button>
+      </div>
+
+      <div class="calc-output" id="moveResult">
+        Выберите корпус отправления и корпус назначения и нажмите <b>«Рассчитать переход»</b>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ВКЛАДКА 3: КОРПУСА И ФОТООБЗОР -->
+  <!-- ========================================================= -->
+  <section id="buildings" class="tab-content">
+    <div class="card">
+      <h2>Фотообзор и справочник основных корпусов РУТ (МИИТ)</h2>
+      <p class="desc">Карточки зданий кампуса, входных групп КПП, точные адреса и правила доступа в аудитории.</p>
+
+      <div class="grid-3">
+        <!-- ГУК-3 -->
+        <div class="corp-card">
+          <div>
+            <div class="corp-photo-wrap">
+              <div class="photo-fallback-icon">🏛</div>
+              <div class="photo-fallback-label">ГУК-3 • Институт экономики и финансов</div>
+              <div class="photo-fallback-sub">ул. Новосущёвская, 22, стр. 2</div>
+              <img src="guk3.jpeg" alt="3-й корпус РУТ (МИИТ)" onerror="this.style.display='none'">
+              <span class="corp-photo-badge">Базовый корпус ИЭФ • КПП-2</span>
+            </div>
+            <div class="corp-body">
+              <div>
+                <div class="corp-banner">
+                  <span class="num">3-й корпус (ГУК-3)</span>
+                  <span class="meta">ИЭФ • Кафедра ЭУТ</span>
+                </div>
+                <div class="corp-addr">📍 ул. Новосущёвская, 22, стр. 2 (слева от КПП-2)</div>
+                <ul>
+                  <li>Основной учебный корпус Института экономики и финансов и кафедры «Экономика и управление на транспорте».</li>
+                  <li>Вход в аудитории — по физическому ключу с вахты (подходите за 10–15 минут до звонка).</li>
+                  <li>В корпусе также находятся приёмная комиссия ИЭФ (ауд. 3316), библиотека ИЭФ (ауд. 3117) и студсовет ИЭФ (ауд. 3602-3).</li>
+                </ul>
+              </div>
+              <div class="corp-actions">
+                <span class="tag-ok">Слева от КПП-2</span>
+                <button class="btn-secondary" onclick="quickRoomAndSwitch('3406')">Пример: 3406 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- КПП-2 -->
+        <div class="corp-card">
+          <div>
+            <div class="corp-photo-wrap">
+              <div class="photo-fallback-icon">🚧</div>
+              <div class="photo-fallback-label">КПП-2 • Проходная кампуса</div>
+              <div class="photo-fallback-sub">ул. Новосущёвская, 22</div>
+              <img src="kpp2.jpeg" alt="КПП-2 ул. Новосущёвская" onerror="this.style.display='none'">
+              <span class="corp-photo-badge">Проходная со стороны Новосущёвской</span>
+            </div>
+            <div class="corp-body">
+              <div>
+                <div class="corp-banner">
+                  <span class="num">КПП-2</span>
+                  <span class="meta">Основной вход в ИЭФ</span>
+                </div>
+                <div class="corp-addr">📍 ул. Новосущёвская, 22 (ориентир для ГУК-2, 3, 4)</div>
+                <ul>
+                  <li>Ближайшая проходная от станций метро «Менделеевская» и «Новослободская».</li>
+                  <li>Сразу после турникетов слева расположен вход в 3-й корпус (ИЭФ), прямо — 2-й корпус, правее — 4-й корпус.</li>
+                  <li>Для прохода держите электронный пропуск заранее готовым (при первом визите — паспорт).</li>
+                </ul>
+              </div>
+              <div class="corp-actions">
+                <span class="tag-ok">Главный ориентир входа</span>
+                <button class="btn-secondary" onclick="openTab('map', document.getElementById('tab-btn-map'))">На схеме →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ГУК-1 -->
+        <div class="corp-card">
+          <div>
+            <div class="corp-photo-wrap">
+              <div class="photo-fallback-icon">🏫</div>
+              <div class="photo-fallback-label">ГУК-1 • Главный корпус</div>
+              <div class="photo-fallback-sub">ул. Образцова, 9, стр. 9</div>
+              <img src="guk1.jpeg" alt="1-й корпус РУТ (МИИТ)" onerror="this.style.display='none'">
+              <span class="corp-photo-badge">Главный корпус • МФЦ и НТБ</span>
+            </div>
+            <div class="corp-body">
+              <div>
+                <div class="corp-banner">
+                  <span class="num">1-й корпус (ГУК-1)</span>
+                  <span class="meta">Главный учебный корпус</span>
+                </div>
+                <div class="corp-addr">📍 ул. Образцова, 9, стр. 9</div>
+                <ul>
+                  <li>Ректорат, Институт железнодорожного транспорта (объединённые ИУЦТ и ИТТСУ), Научно-техническая библиотека (ауд. 1230).</li>
+                  <li>В ауд. 1226 работает МФЦ РУТ (оформление пропусков, справок), в ауд. 1301 — учебный отдел.</li>
+                  <li>От центральных лестниц навигация расходится по крыльям; ключ берётся на вахте за 10–15 минут.</li>
+                </ul>
+              </div>
+              <div class="corp-actions">
+                <span class="tag-ok">МФЦ: ауд. 1226</span>
+                <button class="btn-secondary" onclick="quickRoomAndSwitch('1226')">Пример: 1226 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ГУК-2 -->
+        <div class="corp-card">
+          <div>
+            <div class="corp-photo-wrap">
+              <div class="photo-fallback-icon">🏢</div>
+              <div class="photo-fallback-label">ГУК-2 • Учебный корпус</div>
+              <div class="photo-fallback-sub">ул. Новосущёвская, 22, стр. 1</div>
+              <img src="guk2.jpeg" alt="2-й корпус РУТ (МИИТ)" onerror="this.style.display='none'">
+              <span class="corp-photo-badge">Центральный узел переходов</span>
+            </div>
+            <div class="corp-body">
+              <div>
+                <div class="corp-banner">
+                  <span class="num">2-й корпус (ГУК-2)</span>
+                  <span class="meta">Учебный корпус</span>
+                </div>
+                <div class="corp-addr">📍 ул. Новосущёвская, 22, стр. 1</div>
+                <ul>
+                  <li>Расположен прямо по курсу при входе через КПП-2, связывает между собой 1-й, 3-й и 4-й корпуса.</li>
+                  <li>Удобный внутренний переход в ГУК-3 (ИЭФ) — позволяет переходить между парами, не выходя на улицу.</li>
+                  <li>Ориентируйтесь по этажным указателям от центральной полукруглой лестницы.</li>
+                </ul>
+              </div>
+              <div class="corp-actions">
+                <span class="tag-ok">Тёплый переход в ГУК-3</span>
+                <button class="btn-secondary" onclick="quickRoomAndSwitch('2308')">Пример: 2308 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ГУК-4 -->
+        <div class="corp-card">
+          <div>
+            <div class="corp-photo-wrap">
+              <div class="photo-fallback-icon">🏢</div>
+              <div class="photo-fallback-label">ГУК-4 • Учебный корпус</div>
+              <div class="photo-fallback-sub">ул. Новосущёвская, 22, стр. 3</div>
+              <img src="guk4.jpeg" alt="4-й корпус РУТ (МИИТ)" onerror="this.style.display='none'">
+              <span class="corp-photo-badge">Смежный корпус • Переход</span>
+            </div>
+            <div class="corp-body">
+              <div>
+                <div class="corp-banner">
+                  <span class="num">4-й корпус (ГУК-4)</span>
+                  <span class="meta">Учебный корпус</span>
+                </div>
+                <div class="corp-addr">📍 ул. Новосущёвская, 22, стр. 3</div>
+                <ul>
+                  <li>Расположен справа от КПП-2, соединён внутренними переходами с ГУК-2 и ГУК-3.</li>
+                  <li>Если внутренний переход на верхнем этаже закрыт во время мероприятий, используйте переход через 2-й этаж или пройдите по территории.</li>
+                  <li>Ключи от аудиторий выдаются на вахте 4-го корпуса перед началом занятия.</li>
+                </ul>
+              </div>
+              <div class="corp-actions">
+                <span class="tag-warn">Проверяйте статус переходов</span>
+                <button class="btn-secondary" onclick="quickRoomAndSwitch('4335')">Пример: 4335 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ГУК-6 -->
+        <div class="corp-card">
+          <div>
+            <div class="corp-photo-wrap">
+              <div class="photo-fallback-icon">🏛</div>
+              <div class="photo-fallback-label">ГУК-6 • Отдельный корпус</div>
+              <div class="photo-fallback-sub">ул. Образцова, 9, стр. 4</div>
+              <img src="guk6.jpeg" alt="6-й корпус РУТ (МИИТ)" onerror="this.style.display='none'">
+              <span class="corp-photo-badge">Отдельное здание • Без перехода</span>
+            </div>
+            <div class="corp-body">
+              <div>
+                <div class="corp-banner">
+                  <span class="num">6-й корпус (ГУК-6)</span>
+                  <span class="meta">Отдельно стоящий корпус</span>
+                </div>
+                <div class="corp-addr">📍 ул. Образцова, 9, стр. 4</div>
+                <ul>
+                  <li>Отдельно стоящее здание на территории кампуса (Юридический институт и поточные аудитории).</li>
+                  <li>Не имеет тёплого внутреннего перехода с 1–4 корпусами — переход осуществляется по улице.</li>
+                  <li>При 15-минутной перемене между ГУК-3 и ГУК-6 выходите сразу со звонком и закладывайте время на вахту.</li>
+                </ul>
+              </div>
+              <div class="corp-actions">
+                <span class="tag-warn">Закладывайте 10–15 мин на путь</span>
+                <button class="btn-secondary" onclick="quickRoomAndSwitch('6404')">Пример: 6404 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ВКЛАДКА 4: АДАПТАЦИЯ ПРЕПОДАВАТЕЛЯ -->
+  <!-- ========================================================= -->
+  <section id="onboarding" class="tab-content">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <div>
+          <h2 style="margin-bottom:4px;">Единый стандарт первого рабочего дня преподавателя</h2>
+          <p class="desc" style="margin-bottom:0;">Пошаговый регламент адаптации для преподавателей кафедры ЭУТ — от прохода через КПП до закрытия аудитории после пары.</p>
+        </div>
+        <button class="btn-secondary" onclick="window.print()">🖨 Распечатать памятку (А4)</button>
+      </div>
+
+      <div class="step-guide" style="margin-top:16px;">
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div>
+            <b>Проход на территорию через КПП (за 25–30 минут до первой пары)</b><br>
+            <span style="font-size:13.5px; color:var(--muted);">Возьмите паспорт и электронный пропуск. При первом визите или оформлении пропуска заложите 10–15 минут на пост охраны и обращение в МФЦ (ГУК-1, ауд. 1226).</span>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div>
+            <b>Сверка расписания и расшифровка аудитории (за 20 минут до пары)</b><br>
+            <span style="font-size:13.5px; color:var(--muted);">Проверьте актуальный номер аудитории на возможные оперативные замены и введите его в 1-ю вкладку сервиса, чтобы определить корпус, КПП и этаж.</span>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div>
+            <b>Получение ключа на вахте корпуса (за 10–15 минут до звонка)</b><br>
+            <span style="font-size:13.5px; color:var(--muted);">Подойдите на вахту нужного корпуса с пропуском/удостоверением. В 3-м корпусе доступ в аудитории осуществляется только по физическому ключу под запись в журнале.</span>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">4</div>
+          <div>
+            <b>Подготовка аудитории и техники (за 5–7 минут до звонка)</b><br>
+            <span style="font-size:13.5px; color:var(--muted);">Проверьте наличие маркеров/мела, включение проектора и переходников HDMI / Type-C.</span>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">5</div>
+          <div>
+            <b>Завершение занятия и сдача ключа на вахту</b><br>
+            <span style="font-size:13.5px; color:var(--muted);">После окончания пары закройте кабинет и сдайте ключ на вахту корпуса (если следующая пара в другом здании — не задерживайте выход).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="checklist-top">
+        <div>
+          <h2 style="margin-bottom:4px;">Интерактивный чек-лист готовности к учебному дню</h2>
+          <p class="desc" style="margin-bottom:0;">Отмечайте пункты при подготовке — прогресс автоматически сохраняется в браузере.</p>
+        </div>
+        <button class="btn-secondary" onclick="resetChecklist()">Сбросить отметки</button>
+      </div>
+
+      <div style="margin-top:14px;">Выполнено пунктов: <b id="progText">0 из 8</b></div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+
+      <label class="checklist-item">
+        <input type="checkbox" class="cb" data-id="cb1" onchange="updateProgress()">
+        <div><b>1. Паспорт и электронный пропуск при себе</b><br><span style="font-size:13px; color:var(--muted);">Необходимы для прохода через турникет КПП (особенно при нестабильной связи в холле) и получения ключа на вахте.</span></div>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" class="cb" data-id="cb2" onchange="updateProgress()">
+        <div><b>2. Проверены корпуса и номера аудиторий на все пары дня</b><br><span style="font-size:13px; color:var(--muted);">Проверены через поиск с учётом возможных замен в расписании.</span></div>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" class="cb" data-id="cb3" onchange="updateProgress()">
+        <div><b>3. Оценено время переходов между разными корпусами</b><br><span style="font-size:13px; color:var(--muted);">Проверено по схеме и конструктору дня, особенно если пара стоит в отдельно стоящем 6-м корпусе.</span></div>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" class="cb" data-id="cb4" onchange="updateProgress()">
+        <div><b>4. Заложено 10–15 минут на получение ключа на вахте</b><br><span style="font-size:13px; color:var(--muted);">Позволяет избежать очереди у окна вахты перед самым звонком.</span></div>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" class="cb" data-id="cb5" onchange="updateProgress()">
+        <div><b>5. Сохранены контакты кафедры ЭУТ и учебного отдела ИЭФ</b><br><span style="font-size:13px; color:var(--muted);">Для оперативного уточнения кабинета при переносе или накладке в расписании.</span></div>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" class="cb" data-id="cb6" onchange="updateProgress()">
+        <div><b>6. Презентация продублирована в PDF и на флешке</b><br><span style="font-size:13px; color:var(--muted);">На случай различий в версиях ПО или отсутствия интернета в аудитории.</span></div>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" class="cb" data-id="cb7" onchange="updateProgress()">
+        <div><b>7. Установлен контакт со старостой учебной группы</b><br><span style="font-size:13px; color:var(--muted);">Позволяет быстро скоординировать группу или уточнить ситуацию у аудитории.</span></div>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" class="cb" data-id="cb8" onchange="updateProgress()">
+        <div><b>8. Ключ сдан на вахту после окончания последней пары</b><br><span style="font-size:13px; color:var(--muted);">Обязательная отметка о возврате в журнале вахтёра.</span></div>
+      </label>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Расписание звонков РУТ (МИИТ)</h2>
+        <p class="desc">Актуальный график пар (1-й семестр 2026–2027 учебного года) для расчёта переходов.</p>
+        <table class="bells-table">
+          <thead>
+            <tr>
+              <th>Пара</th>
+              <th>Время занятия</th>
+              <th>Перемена после</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1 пара</b></td><td>08:30 – 09:50</td><td>15 мин</td></tr>
+            <tr><td><b>2 пара</b></td><td>10:05 – 11:25</td><td>15 мин</td></tr>
+            <tr class="long-break"><td><b>3 пара</b></td><td>11:40 – 13:00</td><td>45 мин (большая)</td></tr>
+            <tr><td><b>4 пара</b></td><td>13:45 – 15:05</td><td>15 мин</td></tr>
+            <tr><td><b>5 пара</b></td><td>15:20 – 16:40</td><td>15 мин</td></tr>
+            <tr><td><b>6 пара</b></td><td>16:55 – 18:15</td><td>15 мин</td></tr>
+            <tr><td><b>7 пара</b></td><td>18:30 – 19:50</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="bells-note">
+          Примечание: на отдельных факультетах, в колледжах или для вечерней/заочной форм обучения время начала занятий может отличаться. Точное время конкретной группы сверяйте на портале расписания РУТ (МИИТ).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Нештатные ситуации и быстрые решения</h2>
+        <p class="desc">Алгоритмы действий в нестандартных ситуациях в кампусе.</p>
+        <div class="situations">
+          <div class="sit-box">
+            <strong>Не срабатывает электронный пропуск / слабый интернет в холле</strong>
+            Обратитесь к дежурному охраны на КПП с паспортом — проход оформляется по документу, после чего пропуск можно обновить в МФЦ (ГУК-1, ауд. 1226).
+          </div>
+          <div class="sit-box">
+            <strong>Закрыт внутренний переход между корпусами</strong>
+            Во время мероприятий или ремонтных работ межкорпусные двери на этаже могут быть заперты. Спуститесь на 2-й этаж или перейдите по территории кампуса.
+          </div>
+          <div class="sit-box">
+            <strong>Аудитория закрыта, а ключ уже кто-то забрал</strong>
+            Уточните на вахте по журналу выдачи, кто взял ключ (возможно, там ещё идёт предыдущая пара или группа уже ждёт внутри).
+          </div>
+          <div class="sit-box">
+            <strong>Аудитория занята другой группой (накладка)</strong>
+            Свяжитесь с учебным отделом ИЭФ или кафедрой ЭУТ (доб. 3168) для оперативного подбора свободного кабинета.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ВКЛАДКА 5: СЛУЖБЫ ИЭФ, КОНТАКТЫ И РАБОЧИЕ ССЫЛКИ -->
+  <!-- ========================================================= -->
+  <section id="directory" class="tab-content">
+    <div class="card">
+      <h2>Ключевые подразделения ИЭФ и службы РУТ (МИИТ)</h2>
+      <p class="desc">Актуальные контакты, руководители и номера кабинетов важных служб университета.</p>
+
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <b>Кафедра «Экономика и управление на транспорте» (ЭУТ)</b>
+          Зав. кафедрой: к.э.н., доцент <b>Данилина Мария Геннадьевна</b><br>
+          Адрес: ГУК-3, ул. Новосущёвская, 22, стр. 2<br>
+          Телефон: <b>+7 (495) 274-02-74, доб. 3168</b>
+        </div>
+        <div class="contact-card">
+          <b>Дирекция ИЭФ и Учебный отдел</b>
+          Директор ИЭФ: д.э.н., проф. <b>Соколов Юрий Игоревич</b><br>
+          Нач. учебного отдела: д.э.н. <b>Лавров Илья Михайлович</b><br>
+          Адрес: ГУК-3, ул. Новосущёвская, 22, стр. 2
+        </div>
+        <div class="contact-card">
+          <b>Многофункциональный центр (МФЦ)</b>
+          Аудитория: <b>1226</b> (ГУК-1, 2-й этаж)<br>
+          Функции: оформление электронных пропусков, выдача справок и кадровых/учебных документов.
+        </div>
+        <div class="contact-card">
+          <b>Научно-техническая библиотека (НТБ)</b>
+          Главный зал: <b>ауд. 1230</b> (ГУК-1)<br>
+          Филиалы в корпусах: <b>1125</b> (ГУК-1), <b>2207</b> (ГУК-2), <b>3117</b> (ГУК-3), <b>4518</b> (ГУК-4), <b>7301</b> (ГУК-7).
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Рабочие ссылки на официальные ресурсы РУТ (МИИТ) и ИЭФ</h2>
+      <p class="desc">Прямые переходы на расписание занятий, страницы института, кафедры ЭУТ и навигационные сервисы.</p>
+
+      <div class="grid-3">
+        <a class="ext-link-card" href="https://www.miit.ru/timetable" target="_blank" rel="noopener noreferrer">
+          <div>
+            <b>📅 Расписание занятий РУТ (МИИТ)</b>
+            <span>Официальный портал расписания учебных групп и преподавателей.</span>
+          </div>
+          <span class="ext-url">miit.ru/timetable ↗</span>
+        </a>
+
+        <a class="ext-link-card" href="https://miit-ief.ru" target="_blank" rel="noopener noreferrer">
+          <div>
+            <b>🏛 Институт экономики и финансов (ИЭФ)</b>
+            <span>Официальный сайт ИЭФ: новости, структура, дирекция и объявления.</span>
+          </div>
+          <span class="ext-url">miit-ief.ru ↗</span>
+        </a>
+
+        <a class="ext-link-card" href="https://rut-miit.ru/depts/60" target="_blank" rel="noopener noreferrer">
+          <div>
+            <b>🚆 Кафедра ЭУТ на портале РУТ</b>
+            <span>Страница кафедры «Экономика и управление на транспорте».</span>
+          </div>
+          <span class="ext-url">rut-miit.ru/depts/60 ↗</span>
+        </a>
+
+        <a class="ext-link-card" href="https://www.miit.ru/page/133507" target="_blank" rel="noopener noreferrer">
+          <div>
+            <b>🗺 Схема корпусов и маршруты от метро</b>
+            <span>Официальная схема проезда от станций метро «Марьина Роща», «Достоевская» и «Менделеевская».</span>
+          </div>
+          <span class="ext-url">miit.ru/page/133507 ↗</span>
+        </a>
+
+        <a class="ext-link-card" href="https://navigator-rut.ru" target="_blank" rel="noopener noreferrer">
+          <div>
+            <b>🧭 Навигатор кампуса РУТ (МИИТ)</b>
+            <span>Интерактивная карта территории, проходных и точек питания кампуса.</span>
+          </div>
+          <span class="ext-url">navigator-rut.ru ↗</span>
+        </a>
+
+        <a class="ext-link-card" href="https://vk.com/ief_rut" target="_blank" rel="noopener noreferrer">
+          <div>
+            <b>💬 Официальное сообщество ИЭФ ВКонтакте</b>
+            <span>Оперативные анонсы мероприятий и объявления для студентов и преподавателей ИЭФ.</span>
+          </div>
+          <span class="ext-url">vk.com/ief_rut ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  РУТ (МИИТ) • Институт экономики и финансов (ИЭФ) • Кафедра «Экономика и управление на транспорте» (ЭУТ)<br>
+  Разработал: <strong>Свиточ П.В.</strong> (студент ИЭФ, гр. ЭЭЛ-111) •
+  <a href="#reset" onclick="resetAllAppData(); return false;" style="color:var(--rut-blue); text-decoration:none; font-weight:600;">Сбросить сохранённые данные</a>
+</footer>
+
+<script>
+  const corpPhotos = {
+    "1": {
+      img: "guk1.jpeg",
+      title: "1-й корпус (ГУК-1, Главный)",
+      desc: "ул. Образцова, 9, стр. 9 • Центральный вход, МФЦ и библиотека"
+    },
+    "2": {
+      img: "guk2.jpeg",
+      title: "2-й корпус (ГУК-2)",
+      desc: "ул. Новосущёвская, 22, стр. 1 • Соединён переходом с ГУК-3"
+    },
+    "3": {
+      img: "guk3.jpeg",
+      title: "3-й корпус (ГУК-3, ИЭФ)",
+      desc: "ул. Новосущёвская, 22, стр. 2 • Слева от КПП-2"
+    },
+    "4": {
+      img: "guk4.jpeg",
+      title: "4-й корпус (ГУК-4)",
+      desc: "ул. Новосущёвская, 22, стр. 3 • Соединён переходом с ГУК-3"
+    },
+    "6": {
+      img: "guk6.jpeg",
+      title: "6-й корпус (ГУК-6)",
+      desc: "ул. Образцова, 9, стр. 4 • Отдельно стоящий корпус"
+    }
+  };
+
+  const roomsDB = {
+    "3406": {
+      corpCode: "3",
+      corp: "3-й корпус (ГУК-3, ИЭФ)",
+      gate: "Слева от КПП-2 (Новосущёвская, 22, стр. 2)",
+      floor: "4-й этаж",
+      room: "Аудитория № 6 (слева от главной лестницы)",
+      route: "3-й корпус, вход через КПП-2 (слева от проходной), поднимитесь по главной лестнице на 4-й этаж — аудитория № 6 расположена слева от лестничного пролёта.",
+      trans: "Внутренние переходы связывают ГУК-3 с ГУК-2 и ГУК-4. В дни мероприятий часть межкорпусных дверей может перекрываться — проверяйте статус заранее.",
+      key: "Физический ключ выдаётся на вахте 3-го корпуса при предъявлении пропуска (подходите за 10–15 минут до звонка)."
+    },
+    "1226": {
+      corpCode: "1",
+      corp: "1-й корпус (ГУК-1)",
+      gate: "Главный вход (ул. Образцова, 9, стр. 9)",
+      floor: "2-й этаж",
+      room: "Аудитория № 26 (МФЦ РУТ)",
+      route: "1-й учебный корпус, 2-й этаж, помещение № 26 — Многофункциональный центр (МФЦ): оформление пропусков, справок и документов.",
+      trans: "Прямого тёплого перехода из ГУК-3 в ГУК-1 нет — закладывайте 8–12 минут на проход по территории кампуса.",
+      key: "Общедоступное административное окно приёма (работает по графику МФЦ, ключ на вахте не требуется)."
+    },
+    "1301": {
+      corpCode: "1",
+      corp: "1-й корпус (ГУК-1)",
+      gate: "Главный вход (ул. Образцова, 9, стр. 9)",
+      floor: "3-й этаж",
+      room: "Аудитория № 01 (Учебный отдел)",
+      route: "1-й учебный корпус, 3-й этаж, кабинет № 01 — Учебный отдел.",
+      trans: "При переходе из 3-го или 6-го корпуса закладывайте 8–12 минут с учётом прохода через турникет.",
+      key: "Административный кабинет — доступ в рабочие часы сотрудников."
+    },
+    "1230": {
+      corpCode: "1",
+      corp: "1-й корпус (ГУК-1)",
+      gate: "Главный вход (ул. Образцова, 9, стр. 9)",
+      floor: "2-й этаж",
+      room: "Аудитория № 30 (Библиотека)",
+      route: "1-й учебный корпус, 2-й этаж, помещение № 30 — Научно-техническая библиотека (НТБ).",
+      trans: "Находится в главном корпусе кампуса.",
+      key: "Вход по электронному пропуску / читательскому билету."
+    },
+    "2308": {
+      corpCode: "2",
+      corp: "2-й корпус (ГУК-2)",
+      gate: "Прямо от КПП-2 (ул. Новосущёвская, 22, стр. 1)",
+      floor: "3-й этаж",
+      room: "Аудитория № 08 (ближняя зона у лестницы)",
+      route: "2-й учебный корпус, поднимитесь по центральной лестнице на 3-й этаж, кабинет № 08.",
+      trans: "Соединён тёплыми внутренними переходами с 1-м, 3-м и 4-м корпусами.",
+      key: "Ключ выдаётся на вахте 2-го корпуса за 10–15 минут до начала пары."
+    },
+    "3117": {
+      corpCode: "3",
+      corp: "3-й корпус (ГУК-3, ИЭФ)",
+      gate: "Слева от КПП-2 (Новосущёвская, 22, стр. 2)",
+      floor: "1-й этаж",
+      room: "Аудитория № 17 (Библиотека ИЭФ)",
+      route: "3-й корпус, 1-й этаж, помещение № 17 — филиал библиотеки в корпусе ИЭФ.",
+      trans: "Внутри базового корпуса ИЭФ.",
+      key: "Вход по пропуску / читательскому билету."
+    },
+    "3316": {
+      corpCode: "3",
+      corp: "3-й корпус (ГУК-3, ИЭФ)",
+      gate: "Слева от КПП-2 (Новосущёвская, 22, стр. 2)",
+      floor: "3-й этаж",
+      room: "Аудитория № 16 (Приёмная комиссия ИЭФ)",
+      route: "3-й корпус, от КПП-2 поднимитесь на 3-й этаж, кабинет № 16.",
+      trans: "Внутри базового корпуса ИЭФ.",
+      key: "Уточняйте режим работы на вахте 3-го корпуса."
+    },
+    "3602-3": {
+      corpCode: "3",
+      corp: "3-й корпус (ГУК-3, ИЭФ)",
+      gate: "Слева от КПП-2 (Новосущёвская, 22, стр. 2)",
+      floor: "6-й этаж",
+      room: "Помещение № 02, секция 3",
+      route: "3-й корпус, поднимитесь на 6-й этаж, ориентируйтесь по указателям на блок 3602 (секция -3, Студенческий совет ИЭФ).",
+      trans: "Верхний этаж ГУК-3 — закладывайте 3–4 минуты на подъём по лестнице или ожидание лифта.",
+      key: "Ключ выдаётся на вахте 3-го корпуса под запись в журнале."
+    },
+    "4335": {
+      corpCode: "4",
+      corp: "4-й корпус (ГУК-4)",
+      gate: "Справа от КПП-2 (Новосущёвская, 22, стр. 3)",
+      floor: "3-й этаж",
+      room: "Аудитория № 35 (дальнее крыло коридора)",
+      route: "4-й учебный корпус, 3-й этаж, пройдите по коридору до аудитории № 35. Можно пройти по внутреннему переходу из 2-го или 3-го корпуса.",
+      trans: "Внимание: если дверь внутреннего перехода на нужном этаже закрыта, используйте переход через 2-й этаж или пройдите по улице.",
+      key: "Ключ уточняется на вахте 4-го корпуса за 10–15 минут до начала занятия."
+    },
+    "6404": {
+      corpCode: "6",
+      corp: "6-й корпус (ГУК-6)",
+      gate: "КПП со стороны ул. Образцова, 9, стр. 4",
+      floor: "4-й этаж",
+      room: "Аудитория № 04 (рядом с главной лестницей)",
+      route: "Отдельно стоящий 6-й корпус, поднимитесь по лестнице на 4-й этаж, кабинет № 04.",
+      trans: "Внимание: 6-й корпус не имеет тёплого перехода с 1–4 корпусами — переход только по улице (закладывайте 10–15 мин).",
+      key: "Вахта 6-го корпуса при входе (подходите заранее до звонка)."
+    }
+  };
+
+  const corpAddresses = {
+    "1": "ГУК-1 (ул. Образцова, 9, стр. 9, главный вход)",
+    "2": "ГУК-2 (ул. Новосущёвская, 22, стр. 1, прямо от КПП-2)",
+    "3": "ГУК-3, ИЭФ (ул. Новосущёвская, 22, стр. 2, слева от КПП-2)",
+    "4": "ГУК-4 (ул. Новосущёвская, 22, стр. 3, справа от КПП-2)",
+    "5": "ГУК-5 (ул. Образцова, 9, стр. 3)",
+    "6": "ГУК-6 (ул. Образцова, 9, стр. 4, отдельный корпус)"
+  };
+
+  const bellSchedule = [
+    { num: 1, start: 8 * 60 + 30, end: 9 * 60 + 50, label: "08:30 – 09:50", breakAfter: 15 },
+    { num: 2, start: 10 * 60 + 5, end: 11 * 60 + 25, label: "10:05 – 11:25", breakAfter: 15 },
+    { num: 3, start: 11 * 60 + 40, end: 13 * 60 + 0, label: "11:40 – 13:00", breakAfter: 45 },
+    { num: 4, start: 13 * 60 + 45, end: 15 * 60 + 5, label: "13:45 – 15:05", breakAfter: 15 },
+    { num: 5, start: 15 * 60 + 20, end: 16 * 60 + 40, label: "15:20 – 16:40", breakAfter: 15 },
+    { num: 6, start: 16 * 60 + 55, end: 18 * 60 + 15, label: "16:55 – 18:15", breakAfter: 15 },
+    { num: 7, start: 18 * 60 + 30, end: 19 * 60 + 50, label: "18:30 – 19:50", breakAfter: 0 }
+  ];
+
+  let lastDetectedCorp = "3";
+  let lastSearchedRoom = "";
+  let currentFocusMode = "route";
+  let lastDaySummaryText = "";
+
+  function updateLiveBell() {
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const el = document.getElementById('liveBellText');
+    const dot = document.getElementById('liveBellDot');
+    if (!el) return;
+
+    if (dot) dot.classList.remove('warn');
+
+    if (mins < bellSchedule[0].start) {
+      const diff = bellSchedule[0].start - mins;
+      el.textContent = diff <= 90 ? `До 1-й пары: ${diff} мин (08:30)` : "1-я пара начинается в 08:30";
+      return;
+    }
+
+    for (let i = 0; i < bellSchedule.length; i++) {
+      const p = bellSchedule[i];
+      if (mins >= p.start && mins <= p.end) {
+        const left = p.end - mins;
+        if (left <= 5 && dot) dot.classList.add('warn');
+        el.textContent = `Сейчас ${p.num}-я пара • до звонка ${left} мин`;
+        return;
+      }
+      if (i < bellSchedule.length - 1 && mins > p.end && mins < bellSchedule[i + 1].start) {
+        const left = bellSchedule[i + 1].start - mins;
+        if (left <= 5 && dot) dot.classList.add('warn');
+        el.textContent = `Перемена (${p.breakAfter} мин) • до ${p.num + 1}-й пары: ${left} мин`;
+        return;
+      }
+    }
+
+    el.textContent = "Учебный день завершён (7-я пара до 19:50)";
+  }
+
+  function getWingHint(roomNumStr) {
+    const n = parseInt(roomNumStr, 10);
+    if (isNaN(n)) return "";
+    if (n <= 9) return " (ближняя зона у центральной лестницы)";
+    if (n <= 24) return " (центральная часть этажа)";
+    return " (дальнее крыло коридора — закладывайте +2 мин)";
+  }
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+    const section = document.getElementById(tabId);
+    if (section) section.classList.add('active');
+
+    const activeBtn = btn || document.getElementById('tab-btn-' + tabId);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    history.replaceState(null, '', '#' + tabId);
+  }
+
+  function copySectionLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+      const btn = document.getElementById('shareTabBtn');
+      const old = btn.textContent;
+      btn.textContent = "✓ Ссылка скопирована";
+      setTimeout(() => { btn.textContent = old; }, 2000);
+    });
+  }
+
+  function addToRecentRooms(code) {
+    try {
+      let list = JSON.parse(localStorage.getItem('rut_recent_rooms_v1') || '[]');
+      list = [code, ...list.filter(x => x !== code)].slice(0, 5);
+      localStorage.setItem('rut_recent_rooms_v1', JSON.stringify(list));
+      renderRecentRooms();
+    } catch (e) {}
+  }
+
+  function renderRecentRooms() {
+    try {
+      const list = JSON.parse(localStorage.getItem('rut_recent_rooms_v1') || '[]');
+      const row = document.getElementById('recentRoomsRow');
+      const box = document.getElementById('recentRoomsList');
+      if (!row || !box) return;
+      if (list.length === 0) {
+        row.style.display = 'none';
+        return;
+      }
+      row.style.display = 'flex';
+      box.innerHTML = list.map(r => `<span class="chip history-chip" onclick="quickRoom('${r}')">${r}</span>`).join('');
+    } catch (e) {}
+  }
+
+  function quickRoom(code) {
+    document.getElementById('roomInput').value = code;
+    findRoom();
+  }
+
+  function quickRoomAndSwitch(code) {
+    openTab('search', document.getElementById('tab-btn-search'));
+    quickRoom(code);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function addCurrentRoomToDay() {
+    const roomVal = lastSearchedRoom || document.getElementById('roomInput').value.trim().toUpperCase();
+    if (!roomVal) return;
+    const slotNum = document.getElementById('addPairSelect').value;
+    const slotEl = document.getElementById('slot' + slotNum);
+    if (slotEl) {
+      slotEl.value = roomVal;
+      buildDayPlan();
+      const btn = document.getElementById('addToDayBtn');
+      const old = btn.textContent;
+      btn.textContent = `✓ Добавлено в ${slotNum}-ю пару`;
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    }
+  }
+
+  function goToBuildingCalc() {
+    openTab('map', document.getElementById('tab-btn-map'));
+    if (["1", "2", "3", "4", "6"].includes(lastDetectedCorp)) {
+      document.getElementById('toCorp').value = lastDetectedCorp;
+      calcMove();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function applyFocusVisibility() {
+    const boxRoute = document.getElementById('boxRoute');
+    const boxKey = document.getElementById('boxKey');
+    const boxTrans = document.getElementById('boxTrans');
+
+    boxRoute.style.display = (currentFocusMode === 'route' || currentFocusMode === 'all') ? 'block' : 'none';
+    boxKey.style.display   = (currentFocusMode === 'key'   || currentFocusMode === 'all') ? 'block' : 'none';
+    boxTrans.style.display = (currentFocusMode === 'trans' || currentFocusMode === 'all') ? 'block' : 'none';
+
+    boxRoute.classList.toggle('accent-red', currentFocusMode === 'route');
+    boxKey.classList.toggle('accent-red', currentFocusMode === 'key');
+    boxTrans.classList.toggle('accent-red', currentFocusMode === 'trans');
+  }
+
+  function setFocus(mode, chipEl) {
+    currentFocusMode = mode;
+    document.querySelectorAll('.chips .chip[id^="flt-"]').forEach(c => c.classList.remove('active-filter'));
+    if (chipEl) chipEl.classList.add('active-filter');
+
+    if (!document.getElementById('roomInput').value.trim()) {
+      document.getElementById('roomInput').value = '3406';
+      findRoom();
+      return;
+    }
+
+    document.getElementById('resultBox').style.display = 'block';
+    applyFocusVisibility();
+  }
+
+  function updateResultPhoto(corpCode) {
+    const p = corpPhotos[corpCode] || corpPhotos["3"];
+    const imgEl = document.getElementById('resPhoto');
+    imgEl.style.display = "block";
+    imgEl.src = p.img;
+    document.getElementById('resFallbackTitle').textContent = p.title;
+    document.getElementById('resFallbackSub').textContent = p.desc;
+    document.getElementById('resPhotoTitle').textContent = p.title;
+    document.getElementById('resPhotoDesc').textContent = p.desc;
+  }
+
+  function parseRoomInfo(rawInput) {
+    const raw = rawInput.trim().toUpperCase().replace(/\s+/g, '');
+    if (roomsDB[raw]) {
+      return {
+        raw,
+        corpCode: roomsDB[raw].corpCode,
+        corpName: roomsDB[raw].corp,
+        floor: roomsDB[raw].floor,
+        gate: roomsDB[raw].gate,
+        room: roomsDB[raw].room
+      };
+    }
+    const base = raw.split('-')[0];
+    const suffix = raw.split('-')[1] ? ` (блок -${raw.split('-')[1]})` : "";
+    if (/^\d{4,5}$/.test(base)) {
+      const r = base.slice(-2);
+      const f = base.slice(-3, -2);
+      const c = base.slice(0, -3);
+      return {
+        raw,
+        corpCode: c,
+        corpName: `${c}-й корпус (ГУК-${c})`,
+        floor: `${f}-й этаж`,
+        gate: corpAddresses[c] || `${c}-й учебный корпус`,
+        room: `Аудитория № ${r}${suffix}${getWingHint(r)}`
+      };
+    }
+    return {
+      raw,
+      corpCode: "3",
+      corpName: "Корпус уточняется",
+      floor: "—",
+      gate: "Учебный отдел ИЭФ",
+      room: raw
+    };
+  }
+
+  function findRoom() {
+    const raw = document.getElementById('roomInput').value.trim().toUpperCase().replace(/\s+/g, '');
+    if (raw.length < 3) {
+      alert("Введите корректный номер аудитории (минимум 3 цифры), например 3406.");
+      return;
+    }
+
+    lastSearchedRoom = raw;
+    addToRecentRooms(raw);
+    const box = document.getElementById('resultBox');
+    const badge = document.getElementById('resBadge');
+    document.getElementById('resTitle').textContent = "Маршрут к аудитории " + raw;
+
+    if (roomsDB[raw]) {
+      const d = roomsDB[raw];
+      lastDetectedCorp = d.corpCode;
+      updateResultPhoto(d.corpCode);
+      badge.textContent = "Проверено по базе кампуса";
+      document.getElementById('stCorp').textContent = d.corp;
+      document.getElementById('stGate').textContent = d.gate;
+      document.getElementById('stFloor').textContent = d.floor;
+      document.getElementById('stRoom').textContent = d.room;
+      document.getElementById('detRoute').textContent = d.route;
+      document.getElementById('detTrans').textContent = d.trans;
+      document.getElementById('detKey').textContent = d.key;
+      box.style.display = "none";
+      void box.offsetWidth;
+      box.style.display = "block";
+      applyFocusVisibility();
+      return;
+    }
+
+    badge.textContent = "Авторасшифровка по коду";
+    const parts = raw.split('-');
+    const base = parts[0];
+    const suffix = parts[1] ? ` (секция / блок -${parts[1]})` : "";
+
+    if (/^\d{3}$/.test(base)) {
+      lastDetectedCorp = "1";
+      updateResultPhoto("1");
+      const f = base[0];
+      const r = base.slice(1);
+      document.getElementById('stCorp').textContent = "Корпус РОАТ";
+      document.getElementById('stGate').textContent = "КПП академии (РОАТ)";
+      document.getElementById('stFloor').textContent = f + "-й этаж";
+      document.getElementById('stRoom').textContent = "Аудитория № " + r + suffix;
+      document.getElementById('detRoute').textContent = `Трёхзначный код указывает на учебный корпус Российской открытой академии транспорта (РОАТ): поднимитесь на ${f}-й этаж, помещение № ${r}${suffix}.`;
+      document.getElementById('detTrans').textContent = "Расположен отдельно от главного кампуса на Новосущёвской — закладывайте время на дорогу.";
+      document.getElementById('detKey').textContent = "Порядок получения ключа уточняется на вахте учебного корпуса РОАТ.";
+    } else if (/^\d{4,5}$/.test(base)) {
+      const r = base.slice(-2);
+      const f = base.slice(-3, -2);
+      const c = base.slice(0, -3);
+      lastDetectedCorp = c;
+      updateResultPhoto(c);
+      const addr = corpAddresses[c] || `${c}-й учебный корпус`;
+      const wing = getWingHint(r);
+
+      document.getElementById('stCorp').textContent = `${c}-й корпус (ГУК-${c})`;
+      document.getElementById('stGate').textContent = addr;
+      document.getElementById('stFloor').textContent = `${f}-й этаж`;
+      document.getElementById('stRoom').textContent = `Аудитория № ${r}${suffix}${wing}`;
+      document.getElementById('detRoute').textContent = `Пройдите в ${c}-й корпус (${addr}), поднимитесь по главной лестнице на ${f}-й этаж и следуйте по этажным указателям к помещению № ${r}${suffix}${wing}.`;
+      document.getElementById('detTrans').textContent = (c === "6")
+        ? "6-й корпус стоит отдельно — тёплого перехода нет, закладывайте 10–15 минут при смене корпуса."
+        : "При переходе из другого здания проверьте время пути во 2-й вкладке и учитывайте возможное перекрытие межкорпусных дверей.";
+      document.getElementById('detKey').textContent = `Физический ключ выдаётся на вахте ${c}-го корпуса по пропуску (рекомендуем приходить за 10–15 минут до начала пары).`;
+    } else {
+      lastDetectedCorp = "3";
+      updateResultPhoto("3");
+      document.getElementById('stCorp').textContent = "Требует уточнения";
+      document.getElementById('stGate').textContent = "Учебный отдел ИЭФ / кафедра ЭУТ";
+      document.getElementById('stFloor').textContent = "—";
+      document.getElementById('stRoom').textContent = raw;
+      document.getElementById('detRoute').textContent = `Нестандартный код помещения (${raw}). Сверьте корпус и расположение в расписании или на кафедре ЭУТ (доб. 3168).`;
+      document.getElementById('detTrans').textContent = "Закладывайте запас времени на уточнение маршрута.";
+      document.getElementById('detKey').textContent = "Уточните порядок доступа в диспетчерской или на вахте корпуса.";
+    }
+
+    box.style.display = "none";
+    void box.offsetWidth;
+    box.style.display = "block";
+    applyFocusVisibility();
+  }
+
+  /* КОНСТРУКТОР МАРШРУТА ДНЯ */
+  function saveDaySlots() {
+    const data = {};
+    for (let i = 1; i <= 7; i++) {
+      data['slot' + i] = document.getElementById('slot' + i).value.trim();
+    }
+    localStorage.setItem('rut_day_slots_v1', JSON.stringify(data));
+  }
+
+  function loadDaySlots() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('rut_day_slots_v1') || '{}');
+      let hasAny = false;
+      for (let i = 1; i <= 7; i++) {
+        if (saved['slot' + i]) {
+          document.getElementById('slot' + i).value = saved['slot' + i];
+          hasAny = true;
+        }
+      }
+      if (hasAny) buildDayPlan(true);
+    } catch (e) {}
+  }
+
+  function fillDemoDay() {
+    document.getElementById('slot1').value = "3406";
+    document.getElementById('slot2').value = "2308";
+    document.getElementById('slot3').value = "";
+    document.getElementById('slot4').value = "6404";
+    document.getElementById('slot5').value = "";
+    document.getElementById('slot6').value = "";
+    document.getElementById('slot7').value = "";
+    buildDayPlan();
+  }
+
+  function clearDayPlan() {
+    for (let i = 1; i <= 7; i++) {
+      document.getElementById('slot' + i).value = "";
+    }
+    localStorage.removeItem('rut_day_slots_v1');
+    lastDaySummaryText = "";
+    document.getElementById('dayTimeline').style.display = "none";
+  }
+
+  function buildDayPlan(silent = false) {
+    saveDaySlots();
+    const items = [];
+    for (let i = 1; i <= 7; i++) {
+      const val = document.getElementById('slot' + i).value.trim();
+      if (val.length >= 3) {
+        items.push({
+          pair: bellSchedule[i - 1],
+          info: parseRoomInfo(val)
+        });
+      }
+    }
+
+    const container = document.getElementById('dayTimeline');
+    if (items.length === 0) {
+      if (!silent) alert("Введите хотя бы одну аудиторию в поля 1–7 пары.");
+      return;
+    }
+
+    const warmGroup = ["2", "3", "4"];
+    const uniqueCorps = [...new Set(items.map(it => `ГУК-${it.info.corpCode}`))];
+    let tightCount = 0;
+
+    let textLines = ["Маршрут преподавателя РУТ (МИИТ) на учебный день:"];
+    let nodesHtml = "";
+
+    items.forEach((item, idx) => {
+      const arrivalHint = idx === 0 ? "Прибытие на КПП за 25–30 мин, на вахту за ключом за 10–15 мин" : "Ключ на вахте принимающего корпуса";
+      textLines.push(`${item.pair.num} пара (${item.pair.label}): ауд. ${item.info.raw} — ${item.info.corpName}, ${item.info.floor}`);
+
+      nodesHtml += `
+        <div class="timeline-node">
+          <div class="timeline-time">
+            ${item.pair.num}-я пара
+            <span>${item.pair.label}</span>
+          </div>
+          <div style="font-size:13.5px;">
+            <b>Аудитория ${item.info.raw} — ${item.info.corpName}, ${item.info.floor}</b><br>
+            <span style="color:var(--muted);">${item.info.gate} • ${arrivalHint}</span>
+          </div>
+        </div>
+      `;
+
+      if (idx < items.length - 1) {
+        const next = items[idx + 1];
+        const gapPairs = next.pair.num - item.pair.num;
+        const breakMins = gapPairs === 1 ? item.pair.breakAfter : (gapPairs - 1) * 95 + item.pair.breakAfter;
+        const c1 = item.info.corpCode;
+        const c2 = next.info.corpCode;
+
+        let moveText = "";
+        let isTight = false;
+
+        if (c1 === c2) {
+          moveText = `Переход внутри одного корпуса (${item.info.corpName}, 2–4 мин). Перерыв: ${breakMins} мин — времени достаточно.`;
+        } else if (warmGroup.includes(c1) && warmGroup.includes(c2)) {
+          moveText = `Тёплый внутренний переход между ГУК-${c1} и ГУК-${c2} (4–7 мин, без выхода на улицу). Перерыв: ${breakMins} мин.`;
+        } else if (c1 === "6" || c2 === "6") {
+          if (breakMins <= 15) {
+            isTight = true;
+            tightCount++;
+            moveText = `ВНИМАНИЕ: переход по улице в/из отдельно стоящего ГУК-6 (10–15 мин + вахта) при перемене 15 мин. Выходите сразу со звонком!`;
+          } else {
+            moveText = `Переход по улице в/из ГУК-6 (10–15 мин). Большой перерыв (${breakMins} мин) позволяет пройти спокойно.`;
+          }
+        } else {
+          moveText = `Переход по территории кампуса между ГУК-${c1} и ГУК-${c2} (8–12 мин). Перерыв: ${breakMins} мин.`;
+        }
+
+        textLines.push(`   ↳ ${moveText}`);
+        nodesHtml += `<div class="timeline-transfer ${isTight ? 'tight' : ''}">↓ ${moveText}</div>`;
+      }
+    });
+
+    lastDaySummaryText = textLines.join("\n");
+
+    const summaryHtml = `
+      <div class="day-summary-bar">
+        <div><b>Сводка дня:</b> пар — <b>${items.length}</b> • корпусов — <b>${uniqueCorps.join(', ')}</b></div>
+        <div>${tightCount > 0 ? `<span style="color:var(--rut-red); font-weight:700;">⚠ Плотных переходов: ${tightCount}</span>` : `<span style="color:var(--success); font-weight:700;">✓ Все переходы укладываются в перемены</span>`}</div>
+      </div>
+    `;
+
+    container.innerHTML = summaryHtml + nodesHtml;
+    container.style.display = "none";
+    void container.offsetWidth;
+    container.style.display = "block";
+  }
+
+  function copyDayPlanText() {
+    if (!lastDaySummaryText) buildDayPlan();
+    if (!lastDaySummaryText) return;
+    navigator.clipboard.writeText(lastDaySummaryText).then(() => {
+      const btn = document.getElementById('copyDayBtn');
+      const old = btn.textContent;
+      btn.textContent = "✓ Маршрут дня скопирован";
+      setTimeout(() => { btn.textContent = old; }, 2000);
+    });
+  }
+
+  function selectIefFloor(floorNum, chipEl) {
+    document.querySelectorAll('.chips .chip[id^="flr-"]').forEach(c => c.classList.remove('active-filter'));
+    if (chipEl) chipEl.classList.add('active-filter');
+
+    const floorMap = {
+      "1": "<b>1-й этаж ГУК-3 (Входная группа со стороны КПП-2):</b> пост охраны и вахта (выдача ключей от всех аудиторий корпуса под запись в журнале), гардероб, филиал Научно-технической библиотеки ИЭФ (<b>ауд. 3117</b>) и выход на главную лестницу.",
+      "2": "<b>2-й этаж ГУК-3 (Основной узел переходов):</b> тёплый внутренний переход в смежные корпуса <b>ГУК-2</b> и <b>ГУК-4</b> (открыт даже когда переходы на верхних этажах перекрыты), а также учебные аудитории 3201–3218.",
+      "3": "<b>3-й этаж ГУК-3 (Административный и учебный уровень):</b> приёмная комиссия ИЭФ (<b>ауд. 3316</b>), учебные аудитории 3301–3320 и переход в соседний блок корпуса.",
+      "4": "<b>4-й этаж ГУК-3 (Учебные аудитории):</b> поточные и семинарские аудитории 3401–3420 (например, <b>ауд. 3406</b> — сразу слева от главной лестницы).",
+      "5": "<b>5-й этаж ГУК-3 (Кафедральный и учебный уровень):</b> учебные аудитории 3501–3520 и помещения кафедр Института экономики и финансов.",
+      "6": "<b>6-й этаж ГУК-3 (Верхний уровень):</b> аудитории блока 3602 (в том числе Студенческий совет ИЭФ — <b>ауд. 3602-3</b>). Закладывайте 3–4 минуты на подъём по лестнице или ожидание лифта."
+    };
+
+    const box = document.getElementById('iefFloorDetail');
+    if (box) {
+      box.innerHTML = floorMap[floorNum] || floorMap["1"];
+      box.style.animation = "none";
+      void box.offsetWidth;
+      box.style.animation = "tabFadeSlide 0.2s ease";
+    }
+  }
+
+  function selectMapBuilding(code) {
+    document.querySelectorAll('.map-select-btn').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.getElementById('mbtn-' + code);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    const info = {
+      "1": {
+        img: "guk1.jpeg",
+        html: "<b>Выбран корпус: ГУК-1 (Главный учебный корпус)</b><br>Адрес: <b>ул. Образцова, 9, стр. 9</b>. Здесь расположены ректорат, Институт железнодорожного транспорта, МФЦ (ауд. 1226), учебный отдел (ауд. 1301) и НТБ (ауд. 1230)."
+      },
+      "2": {
+        img: "guk2.jpeg",
+        html: "<b>Выбран корпус: ГУК-2</b><br>Адрес: <b>ул. Новосущёвская, 22, стр. 1</b> (прямо при входе через КПП-2). Соединён тёплыми внутренними переходами с ГУК-1, ГУК-3 и ГУК-4."
+      },
+      "3": {
+        img: "guk3.jpeg",
+        html: "<b>Выбран корпус: ГУК-3 (Институт экономики и финансов, кафедра ЭУТ)</b><br>Адрес: <b>ул. Новосущёвская, 22, стр. 2</b> (слева от КПП-2). Базовый корпус преподавателей кафедры ЭУТ. Связан переходами с ГУК-2 и ГУК-4."
+      },
+      "4": {
+        img: "guk4.jpeg",
+        html: "<b>Выбран корпус: ГУК-4</b><br>Адрес: <b>ул. Новосущёвская, 22, стр. 3</b> (справа от КПП-2). Связан переходами с ГУК-2 и ГУК-3. Если переход на верхнем этаже закрыт — используйте 2-й этаж."
+      },
+      "6": {
+        img: "guk6.jpeg",
+        html: "<b>Выбран корпус: ГУК-6 (Отдельно стоящий корпус)</b><br>Адрес: <b>ул. Образцова, 9, стр. 4</b>. Тёплого перехода с другими корпусами нет — закладывайте 10–15 минут на переход по улице и получение ключа на вахте."
+      },
+      "kpp2": {
+        img: "kpp2.jpeg",
+        html: "<b>Выбрана точка: КПП-2 (ул. Новосущёвская, 22)</b><br>Основной вход со стороны ст. м. «Менделеевская» и «Новослободская». Сразу за турникетом слева — ГУК-3 (ИЭФ), прямо — ГУК-2, правее — ГУК-4."
+      }
+    };
+
+    const item = info[code] || info["3"];
+    const panel = document.getElementById('mapInfoPanel');
+    panel.innerHTML = `<img src="${item.img}" alt="Фото корпуса" onerror="this.style.display='none'">${item.html}`;
+    panel.style.animation = "none";
+    void panel.offsetWidth;
+    panel.style.animation = "tabFadeSlide 0.2s ease";
+
+    if (["1", "2", "3", "4", "6"].includes(code)) {
+      document.getElementById('toCorp').value = code;
+      calcMove();
+    }
+  }
+
+  function calcMove() {
+    const fromVal = document.getElementById('fromCorp').value;
+    const toVal = document.getElementById('toCorp').value;
+    const out = document.getElementById('moveResult');
+    out.classList.remove('warn-box');
+
+    const names = {
+      "1": "ГУК-1",
+      "2": "ГУК-2",
+      "3": "ГУК-3 (ИЭФ)",
+      "4": "ГУК-4",
+      "6": "ГУК-6"
+    };
+
+    if (fromVal === toVal) {
+      out.innerHTML = `<b>Перемещение внутри одного здания (${names[fromVal]}):</b> выходить на улицу не нужно (2–4 минуты на смену этажа). Стандартная перемена 15 мин позволяет спокойно сменить аудиторию.`;
+      return;
+    }
+
+    const warmGroup = ["2", "3", "4"];
+    let timeHint = "8–12 минут (укладывается в стандартную перемену 15 мин)";
+    let status = "Проход по территории кампуса";
+    let tip = "Закладывайте время на выход через турникет, путь по территории и получение ключа на вахте принимающего корпуса.";
+
+    if (warmGroup.includes(fromVal) && warmGroup.includes(toVal)) {
+      timeHint = "4–7 минут (по внутреннему переходу)";
+      status = "Есть тёплый внутренний переход (одеваться не нужно)";
+      tip = "Можно перейти внутри комплекса на Новосущёвской, 22. Если дверь перехода на вашем этаже закрыта из-за мероприятий — спуститесь на 2-й этаж или пройдите по двору.";
+    } else if (fromVal === "6" || toVal === "6") {
+      timeHint = "10–15 минут (впритык к стандартной перемене 15 мин)";
+      status = "Отдельно стоящий корпус — переход только по улице";
+      tip = "ГУК-6 не соединён переходами с другими корпусами. Выходите сразу после звонка, чтобы успеть пройти по улице и взять ключ на вахте без опоздания.";
+      out.classList.add('warn-box');
+    }
+
+    out.innerHTML = `<b>Маршрут: ${names[fromVal]} → ${names[toVal]}</b><br>` +
+      `<b>Ориентир по времени:</b> ${timeHint}<br>` +
+      `<b>Статус перехода:</b> ${status}<br>` +
+      `<b>Рекомендация:</b> ${tip}`;
+  }
+
+  function copyRoute() {
+    const title = document.getElementById('resTitle').textContent;
+    const corp = document.getElementById('stCorp').textContent;
+    const floor = document.getElementById('stFloor').textContent;
+    const route = document.getElementById('detRoute').textContent;
+    const key = document.getElementById('detKey').textContent;
+    const text = `${title} (${corp}, ${floor}). ${route} ${key}`;
+
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      const oldText = btn.textContent;
+      btn.textContent = "Скопировано ✓";
+      setTimeout(() => { btn.textContent = oldText; }, 1800);
+    });
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.cb');
+    const checked = document.querySelectorAll('.cb:checked').length;
+    document.getElementById('progText').textContent = `${checked} из ${all.length}`;
+    document.getElementById('progFill').style.width = `${(checked / all.length * 100)}%`;
+
+    const state = {};
+    all.forEach(cb => {
+      state[cb.dataset.id] = cb.checked;
+      cb.closest('.checklist-item').classList.toggle('done', cb.checked);
+    });
+    localStorage.setItem('rut_adapt_checklist_v7', JSON.stringify(state));
+  }
+
+  function loadChecklist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('rut_adapt_checklist_v7') || '{}');
+      document.querySelectorAll('.cb').forEach(cb => {
+        if (saved[cb.dataset.id]) {
+          cb.checked = true;
+        }
+      });
+      updateProgress();
+    } catch (e) {}
+  }
+
+  function resetChecklist() {
+    document.querySelectorAll('.cb').forEach(cb => { cb.checked = false; });
+    updateProgress();
+  }
+
+  function resetAllAppData() {
+    localStorage.removeItem('rut_adapt_checklist_v7');
+    localStorage.removeItem('rut_day_slots_v1');
+    localStorage.removeItem('rut_recent_rooms_v1');
+    resetChecklist();
+    clearDayPlan();
+    renderRecentRooms();
+    alert("Все сохранённые отметки, история поисков и маршрут дня очищены.");
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadChecklist();
+    loadDaySlots();
+    renderRecentRooms();
+    updateLiveBell();
+    setInterval(updateLiveBell, 30000);
+    const hash = window.location.hash.replace('#', '');
+    if (hash && document.getElementById(hash)) {
+      openTab(hash, document.getElementById('tab-btn-' + hash));
+    }
+  });
+</script>
+
+</body>
+</html>
